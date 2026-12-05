@@ -2,10 +2,10 @@ cask "parcel" do
   version "0.1.5"
   sha256 "e634c21720b5716eac102cd1c319b72e62dc572fad512c3cb08d735059c24e71"
 
-  url "https://github.com/crazycacti/parcel-releases/releases/download/v#{version}/Parcel-#{version}.dmg"
+  url "https://github.com/crazycacti/parcel-for-mac/releases/download/v#{version}/Parcel-#{version}.dmg"
   name "Parcel"
   desc "Menu bar app that lists and installs Homebrew, App Store, system and app updates"
-  homepage "https://github.com/crazycacti/parcel-releases"
+  homepage "https://github.com/crazycacti/parcel-for-mac"
 
   livecheck do
     url :url
