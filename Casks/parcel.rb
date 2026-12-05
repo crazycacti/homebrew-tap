@@ -1,6 +1,6 @@
 cask "parcel" do
-  version "0.1.5"
-  sha256 "e634c21720b5716eac102cd1c319b72e62dc572fad512c3cb08d735059c24e71"
+  version "0.1.6"
+  sha256 "a986e76a585a845ec959d639f4d9e2d27e6bf0c0e47c7611699cfec676766e32"
 
   url "https://github.com/crazycacti/parcel-for-mac/releases/download/v#{version}/Parcel-#{version}.dmg"
   name "Parcel"
@@ -12,6 +12,7 @@ cask "parcel" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on macos: :sequoia
 
   app "Parcel.app"
@@ -21,6 +22,7 @@ cask "parcel" do
   zap trash: [
     "~/Library/Application Support/com.gosynrgy.parcel",
     "~/Library/Caches/com.gosynrgy.parcel",
+    "~/Library/HTTPStorages/com.gosynrgy.parcel",
     "~/Library/Preferences/com.gosynrgy.parcel.plist",
   ]
 end
