@@ -1,6 +1,6 @@
 cask "parcel" do
-  version "0.1.6"
-  sha256 "a986e76a585a845ec959d639f4d9e2d27e6bf0c0e47c7611699cfec676766e32"
+  version "0.1.7"
+  sha256 "3e74543074ada7e358b914b273ce2f197c30bf1ab892862d357b61939f6c6e08"
 
   url "https://github.com/crazycacti/parcel-for-mac/releases/download/v#{version}/Parcel-#{version}.dmg"
   name "Parcel"
