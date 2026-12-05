@@ -1,0 +1,27 @@
+name: Check casks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap this checkout
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/crazycacti"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/crazycacti/homebrew-tap"
+          brew trust --tap crazycacti/tap
+      - name: Style
+        run: brew style Casks
+      - name: Audit
+        run: |
+          for cask in Casks/*.rb; do
+            brew audit --cask --strict --online "crazycacti/tap/$(basename "$cask" .rb)"
+          done
